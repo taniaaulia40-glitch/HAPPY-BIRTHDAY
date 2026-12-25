@@ -1,0 +1,101 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Teka-Teki Kupon Date</title>
+<meta name="claude:search" content="Permainan teka-teki berbahasa Indonesia untuk membuka kupon date. Tiap kupon berisi tiga level mini game dan pertanyaan dengan animasi dan suara. Tampilan tiket merah muda.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#fdeaee;--card:#fff;--ink:#3a1226;--ac:#8d2450;--soft:#f8bcc4;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#220d18;--card:#371527;--ink:#ffeaf0;--ac:#c4487a;--soft:#6b2a47;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#220d18;--card:#371527;--ink:#ffeaf0;--ac:#c4487a;--soft:#6b2a47;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;text-align:center}
+main{max-width:440px;margin:auto;padding:20px 16px}.c{background:var(--card);border:3px dashed var(--ac);border-radius:18px;padding:18px}
+h1{font:700 26px/1.2 Georgia,serif;margin:4px 0 12px}button,a.b{font:600 16px system-ui;min-height:48px;border:0;border-radius:12px;padding:8px 14px;background:var(--soft);color:var(--ink);cursor:pointer;text-decoration:none;display:block;width:100%}
+.g{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g button{font-size:30px;aspect-ratio:1;padding:0}.l{display:grid;gap:8px}
+.w{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.w button{width:44px;padding:0}
+#m{min-height:28px;font-weight:700;margin-top:10px}.big{font-size:64px}
+.k{position:fixed;top:-20px;font-size:24px;animation:f 3s linear forwards;pointer-events:none}@keyframes f{to{transform:translateY(110vh) rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.k{display:none}}
+input,input[type=range]{width:100%;min-height:46px;margin:5px 0;font:16px system-ui;border:2px solid var(--ac);border-radius:10px;padding:8px}
+.n{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}.n button{font-size:26px;min-height:64px;padding:2px}
+#fx{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font:900 36px system-ui;color:#fff;background:#0008;padding:20px;animation:p .4s}@keyframes p{from{transform:scale(.3)}}
+.boom{animation:boom 1.2s ease-out both}@keyframes boom{from{transform:scale(0)}60%{opacity:1}to{transform:scale(2.6);opacity:0}}
+</style></head><body><main id="app"></main><script>
+const $=document.getElementById('app'),R=n=>Math.random()*n|0,mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+let run=0,box,ok,no,T=[],AC;
+const later=(f,t)=>T.push(setTimeout(f,t)),every=(f,t)=>T.push(setInterval(f,t));
+function el(t,x,f,p=box){const e=document.createElement(t);if(x!=null)e.textContent=x;if(f)e.onclick=f;p.append(e);return e}
+const btn=(x,f,p)=>el('button',x,f,p),say=x=>el('p',x),grid=()=>{const d=el('div');d.className='n';return d};
+function inp(h){const i=el('input');i.placeholder=h||'Jawabanmu';i.setAttribute('aria-label',i.placeholder);return i}
+function tone(t,f,to,len,type,vol){const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.linearRampToValueAtTime(to,t+len);g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.001,t+len);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+len)}
+function bang(t){const n=AC.sampleRate*.35|0,buf=AC.createBuffer(1,n,AC.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,4);const x=AC.createBufferSource();x.buffer=buf;x.connect(AC.destination);x.start(t)}
+function fx(win){document.getElementById('fx')?.remove();const d=el('div',win?'yeayyyyyy benarrr 🥳🎆':'huuuuuu salah 😭',null,document.body);d.id='fx';setTimeout(()=>d.remove(),2200);
+for(let i=0;i<28;i++){const k=el('span',win?mix(['🎆','🎇','✨','🧨','🎉'])[0]:'💧',null,document.body);k.className=win?'k boom':'k';k.style.left=R(95)+'%';if(win)k.style.top=R(85)+'%';k.style.animationDelay=Math.random()+'s';setTimeout(()=>k.remove(),3200)}
+try{AC=AC||new AudioContext();AC.resume();const t=AC.currentTime;
+if(win){[523,659,784,1047,784,1047].forEach((f,i)=>tone(t+i*.11,f,f,.2,'triangle',.2));for(let i=0;i<9;i++){const at=t+.2+i*.17+Math.random()*.08;tone(at-.15,600,2000,.15,'sine',.06);bang(at)}}
+else for(let i=0;i<4;i++){tone(t+i*.45,620-i*50,330-i*30,.38,'sawtooth',.1);tone(t+i*.45+.1,660-i*50,420,.12,'sine',.12)}
+const u=new SpeechSynthesisUtterance(win?'yeeeayyy, benaaar!':'huuuuuu, salah');u.lang='id-ID';u.pitch=win?1.8:.5;u.rate=win?1.15:.65;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function choose(q,o){say(q);mix(o).forEach(a=>btn(a,()=>a===o[0]?ok():no()))}
+function type(q,a){say(q);const i=inp();btn('Jawab',()=>i.value.trim().toLowerCase()===a?ok():no())}
+function order(q,a){say(q);let n=0;const g=grid();mix([...a]).forEach(x=>btn(x,e=>{if(x!==a[n])return no();e.target.disabled=true;if(++n===a.length)ok()},g))}
+function bar(q,lo,hi,label){say(q);const m=el('meter');m.max=100;m.style.cssText='width:100%;height:40px';let v=0,d=4;every(()=>{v+=d;if(v>=100||v<=0)d=-d;m.value=v},40);btn(label,()=>v>=lo&&v<=hi?ok():no())}
+function count(q,n,f){const o=say(''),set=c=>o.textContent=c+' / '+n;let c=0;set(0);f(()=>{set(++c);if(c===n)ok()})}
+const G={
+simon(){say('Ulangi urutan tombol PS');const k=['🔺','⭕','❌','🟪'],s=[0,0,0,0].map(()=>k[R(4)]),o=el('h1','…');s.forEach((x,i)=>{later(()=>o.textContent=x,i*800);later(()=>o.textContent='…',i*800+550)});let n=0;const g=grid();k.forEach(x=>btn(x,()=>{if(x!==s[n]){n=0;return no()}if(++n===4)ok()},g))},
+react(){say('Tekan SHOOT hanya saat muncul ⚽');let on=0;const o=el('h1','Tunggu...');every(()=>{on=Math.random()<.35;o.textContent=on?'⚽':mix(['🏀','🎾','🏐'])[0]},750);btn('SHOOT',()=>on?ok():no())},
+memory(){say('Cari pasangan menu cafe');const g=grid();let a=[],w=0;mix([...'☕🍰🥐☕🍰🥐']).forEach(v=>{const b=btn('❔',()=>{if(a.length>1||b.textContent!=='❔')return;b.textContent=v;a.push(b);if(a.length<2)return;if(a[0].textContent===v){a=[];if(++w===3)ok()}else later(()=>{a.forEach(x=>x.textContent='❔');a=[]},700)},g)})},
+pour(){bar('Tuang kopi: berhenti di 70–90%',70,90,'☕ Stop')},
+steps(){order('Urutkan acara dinner romantis',['Reservasi','Dandan','Berangkat','Pesan','Makan','Pulang'])},
+odd(){say('Temukan lilin yang beda');const g=grid(),k=R(12);for(let i=0;i<12;i++)btn(i===k?'🕯':'🪔',()=>i===k?ok():no(),g)},
+snip(){count('Potong rambutnya! Tekan gunting 20 kali',20,h=>btn('✂️',h))},
+find(){say('Cari sisir 🪮 yang terselip');const g=grid(),k=R(15);for(let i=0;i<15;i++)btn(i===k?'🪮':mix(['✂️','🧴','🪞','💈'])[0],()=>i===k?ok():no(),g)},
+mole(){count('Balik daging 🥩 sebelum gosong (6x)',6,h=>{const g=grid();let k=0;const a=[...Array(9)].map((_,i)=>btn('·',()=>{if(i===k){a[i].textContent='·';k=-1;h()}},g));every(()=>{if(a[k])a[k].textContent='·';k=R(9);a[k].textContent='🥩'},800)})},
+tally(){const n=5+R(5),a=mix([...Array(n).fill('🍣'),...Array(14-n).fill('🍤')]);say(a.join(' '));type('Ada berapa 🍣?',String(n))},
+color(){choose('Biru + kuning = ?',['Hijau','Ungu','Jingga'])},
+lights(){say('Buat semua kanvas jadi 🟨');const g=grid(),v=Array(9).fill(1),a=[];const flip=i=>[i,i-3,i+3,i%3&&i-1,i%3<2&&i+1].forEach((j,n)=>{if((n<3||j!==false&&(n>3||i%3))&&j>=0&&j<9){v[j]^=1;if(a[j])a[j].textContent=v[j]?'🟨':'⬛'}});for(let i=0;i<9;i++)a[i]=btn('🟨',()=>{flip(i);if(v.every(x=>x))ok()},g);flip(0);flip(8)},
+cups(){say('Ikuti kamera 📸 di balik kotak');let k=R(3),ready=0;const g=grid(),a=[0,1,2].map(i=>btn(i===k?'📸':'📦',()=>ready&&(i===k?ok():no()),g));later(()=>{a[k].textContent='📦';const o=say('');let n=0;every(()=>{if(n>=5){ready=1;o.textContent='Di mana?';return}const x=R(3),y=(x+1+R(2))%3;o.textContent='Tukar kotak '+(x+1)+' ↔ '+(y+1);k=k===x?y:k===y?x:k;n++},1000)},1200)},
+recall(){const a=mix(['👑','🕶️','🎀','🎩','🌸','🐰']),o=el('h1',a.slice(0,4).join(' '));later(()=>{o.textContent='Properti mana yang TIDAK ada tadi?';const g=grid();mix(a.slice(1,5)).forEach(x=>btn(x,()=>x===a[4]?ok():no(),g))},3000)},
+math(){const x=2+R(5),y=2+R(5);type(`Beli ${x} cilok @2 ribu dan ${y} es @5 ribu. Total berapa ribu? (angka)`,String(x*2+y*5))},
+scramble(){say('Susun nama jajanan');let s='';const o=el('h1','_'),g=grid();mix([...'SEBLAK']).forEach(c=>btn(c,e=>{e.target.disabled=true;s+=c;o.textContent=s;if(s.length===6){if(s==='SEBLAK')ok();else{no();g.querySelectorAll('button').forEach(b=>b.disabled=false);s='';o.textContent='_'}}},g))},
+hold(){say('Tahan es krim di freezer 3–4 detik, lalu lepas');let t=0;const b=btn('🍦 Tekan & tahan');b.style.touchAction='none';b.onpointerdown=e=>{e.preventDefault();t=Date.now()};b.onpointerup=()=>{const d=(Date.now()-t)/1000;t&&d>=3&&d<=4?ok():no();t=0}},
+pop(){order('Ambil scoop dari angka terkecil',['3','8','12','19','25','31','40','52','67'])},
+hilo(){const n=1+R(50);say('Tebak nomor antrean gultik (1–50)');const o=say(''),i=inp('Angka');i.type='number';btn('Tebak',()=>{const v=+i.value;if(v===n)ok();else o.textContent=v<n?'Lebih besar ⬆️':'Lebih kecil ⬇️'})},
+letter(){type('Lengkapi: GUL_I_ (tulis katanya)','gultik')},
+pick(){const k=R(6);say(`Pilih durian matang. Petunjuk: nomornya ${k%2?'genap':'ganjil'} dan ${k<3?'tidak lebih dari 3':'minimal 4'}`);const g=grid();for(let i=0;i<6;i++)btn('🍈 '+(i+1),()=>i===k?ok():no(),g)},
+truth(){const a=[['Durian berasal dari Asia Tenggara',1],['Durian tumbuh di dalam tanah',0],['Kulit durian berduri',1],['Durian termasuk sayur akar',0]];let n=0;const o=say(a[0][0]),ans=v=>{if(v!==a[n][1]){n=0;o.textContent=a[0][0];return no()}if(++n===4)return ok();o.textContent=a[n][0]};btn('Benar',()=>ans(1));btn('Salah',()=>ans(0))},
+reverse(){type('Baca terbalik lalu tulis: ATNIC','cinta')},
+swap(){say('Tukar dua ubin sampai urut 1–9');const v=mix([1,2,3,4,5,6,7,8,9]),g=grid();let p=-1;const a=v.map((x,i)=>btn(x,()=>{if(p<0){p=i;a[i].style.outline='4px solid var(--ac)';return}[v[p],v[i]]=[v[i],v[p]];a[p].style.outline='';p=-1;a.forEach((b,j)=>b.textContent=v[j]);if(v.every((x,j)=>x===j+1))ok()},g))},
+suit(){count('Suit! Menang 2 kali',2,h=>{const o=say('Pilih:'),k=['✊','✋','✌️'],g=grid();k.forEach((x,i)=>btn(x,()=>{const c=R(3);o.textContent=x+' vs '+k[c];if((i-c+3)%3===1)h()},g))})},
+ttt(){say('Tic-tac-toe: menang atau seri');const g=grid(),v=Array(9).fill(''),W=['012','345','678','036','147','258','048','246'],win=p=>W.some(l=>[...l].every(i=>v[i]===p));let a;const put=(i,p)=>{v[i]=p;a[i].textContent=p};a=v.map((_,i)=>btn('',()=>{if(v[i])return;put(i,'❤️');if(win('❤️'))return ok();let e=v.map((x,j)=>x?-1:j).filter(j=>j>=0);if(!e.length)return ok();put(e[R(e.length)],'⭐');if(win('⭐')||v.every(x=>x)&&0){no();later(()=>v.forEach((_,j)=>put(j,'')),900)}},g))},
+claw(){bar('Capit boneka: tekan saat penanda 45–65',45,65,'🧸 Capit')},
+maze(){say('Bawa 🧍 ke tiket 🎟️');const m='000110110000011110010000001'+'',W=5,wall=[1,6,8,11,13,18,21,22];let p=0;const o=el('pre');o.style.fontSize='28px';const draw=()=>o.textContent=[...Array(25)].map((_,i)=>i===p?'🧍':i===24?'🎟️':wall.includes(i)?'🧱':'⬜').join('').replace(/((?:🧍|🎟️|🧱|⬜){5})/gu,'$1\n');draw();const g=grid();[['',0],['⬆️',-5],['',0],['⬅️',-1],['⬇️',5],['➡️',1]].forEach(([t,d])=>{const b=btn(t,()=>{const q=p+d;if(q<0||q>24||wall.includes(q)||Math.abs(d)===1&&(q/5|0)!==(p/5|0))return;p=q;draw();if(p===24)ok()},g);if(!d)b.style.visibility='hidden'})},
+run(){count('Lari! Tekan kiri dan kanan bergantian',24,h=>{let l=0;const g=grid();['🦶 Kiri','Kanan 🦶'].forEach((x,i)=>btn(x,()=>{if(i===l){l^=1;h()}},g))})},
+rebus(){choose('Tebak emoji: 👟 + 🌅 + 💦',['Joging pagi','Belanja sepatu','Cuci mobil'])},
+slide(){say('Geser pengukur sayang sampai PENUH 100%');const i=el('input');i.type='range';i.value=0;i.setAttribute('aria-label','sayang');btn('Kunci',()=>+i.value===100?ok():no())},
+turn(){say('Putar semua panah sampai menghadap ⬆️');const d=['⬆️','➡️','⬇️','⬅️'],v=[...Array(6)].map(()=>1+R(3)),g=grid();v.forEach((x,i)=>btn(d[x],e=>{v[i]=(v[i]+1)%4;e.target.textContent=d[v[i]];if(v.every(y=>!y))ok()},g))}};
+const clean=x=>x.toLowerCase().replace(/[^a-z0-9]/g,'');
+const is=(...a)=>v=>a.includes(clean(v));
+const Q=[null,['ulang tahun tania',is('17agustus','17august','178','1708')],['kapan aniversery kita',is('4april2025','442025','04042025')],['makanan berat kesukaan tania',is('mie','mi')],['sebutkan 3 desert kesukaan tania',null],['Ada brp bunga yg udh kamu kasih ke aku?',is('4','empat')],['merk sheet mask yg baru dibeli?',is('somebymi')],['ada brp cincin yg kamu beliin buat aku ?',is('2','dua')],['ada brp sepatu yg udh aku beliin buat kamu ?',is('3','tiga')],['apa makanan terakhir & brp yg kamu beliin buat aku sebelum aku pulang main sama nathania dkk',v=>/mochi/i.test(v)&&/(2|dua)/i.test(v)],['dimana kamu nembak aku ?',v=>/mc ?d/i.test(v)],['outfit pas kita date di tanggal km nembak aku',v=>/co(k|ke)lat/i.test(v)&&/hitam/i.test(v)],['merk pensil alis tania',is('implora')],['shade pensil alis tania',is('darkbrown')],['siapa nama boneka yg kamu kasih ke aku',is('cimit')],['siapa nama boneka yg akan kamu kasih ke aku',0],['nama mall kita main kidzania ?',is('pacificplace','pacificplacemall')]];
+function ask(n){const[q,c]=Q[n];say(q);if(c===0){btn('Berikutnya ➜',()=>{box.innerHTML='';const h=el('h1','makanya beliin dulu temen cimit 🧸');h.style.animation='p .6s 6 alternate';btn('Lanjut ➜',ok)});return}
+const f=c?[inp()]:[inp('Dessert 1'),inp('Dessert 2'),inp('Dessert 3')];btn('Jawab',()=>(c?c(f[0].value):f.every(i=>i.value.trim()))?ok():no())}
+// slug|judul|game|game|nomor pertanyaan|posisi level
+const D=`ps|PS Seharian|simon|react|7|1
+cafe|Cafe Date|memory|pour|12|0
+dinner|Dinner|steps|odd|2|2
+rambut|Potong Rambut|snip|find|13|1
+ayce|All You Can Eat|mole|tally|3|0
+paint|Painting Date|color|lights|11|2
+foto|Photobooth|cups|recall|10|1
+kuliner|Kulineran|math|scramble|9|0
+eskrim|Es Krim Date|hold|pop|4|2
+gultik|Gultik Date|hilo|letter|16|1
+durian|Durian Date|pick|truth|6|0
+bebas|Activities You Want|suit|ttt|15|2
+bebas2|Activities You Want 2|slide|turn|14|1
+timezone|TimeZone|claw|maze|8|0
+cafe2|Cafe Date 2|reverse|swap|1|2
+joging|Joging Date|run|rebus|5|1`.split('\n').map(r=>r.split('|'));
+function page(title,sub){run++;T.forEach(clearTimeout);T=[];$.innerHTML='';box=$;const c=el('div');c.className='c';box=c;el('small',sub);el('h1',title)}
+function level(d,n){if(n===3){page('Kupon terbuka! 💖','Selamat, kamu lolos');el('h1','🎟️ '+d[1]);say('Tunjukkan layar ini untuk klaim kegiatannya.');el('small','Dibuka: '+new Date().toLocaleString('id-ID'));btn('Main lagi',()=>level(d,0));return}
+page('Level '+(n+1)+' dari 3',d[1]);const id=run;let done=0;ok=()=>{if(done||id!==run)return;done=1;fx(1);setTimeout(()=>id===run&&level(d,n+1),2400)};no=()=>{if(!done)fx(0)};
+const a=[d[2],d[3]];a.splice(+d[5],0,0);a[n]?G[a[n]]():ask(+d[4])}
+function route(){const d=D.find(x=>'#'+x[0]===location.hash);if(d){page(d[1],'Misi rahasia 🔐');say('Selesaikan 3 level untuk membuka kupon ini.');btn('Mulai main',()=>level(d,0))}else{page('Teka-Teki Kupon','Pilih kegiatanmu');const l=el('div');l.className='l';D.forEach(x=>{const a=el('a',x[1],null,l);a.className='b';a.href='#'+x[0]})}}
+addEventListener('hashchange',route);route();
+</script></body></html>
